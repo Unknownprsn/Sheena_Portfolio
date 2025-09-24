@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheena Marie C. Cordova - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 107, 157, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .skill-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            border-radius: inherit;
+            transform: translateX(-100%);
+            animation: fillBar 2s ease-out forwards;
+        }
+        
+        @keyframes fillBar {
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            animation: particle 4s linear infinite;
+        }
+        
+        @keyframes particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .tab-content {
+            display: none;
+            animation: tabFadeIn 0.5s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+        
+        .project-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff6b9d;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+        
+        .upload-area {
+            border: 2px dashed #ff6b9d;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background: rgba(255, 107, 157, 0.1);
+            border-color: #c44569;
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .page.active {
+            display: block;
+            animation: pageSlideIn 0.6s ease-out;
+        }
+        
+        @keyframes pageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Animated Background Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="orbitron text-2xl font-bold gradient-text">SC</div>
+                <div class="flex space-x-8">
+                    <button onclick="showPage('page1')" class="nav-btn text-pink-300 hover:text-pink-100 transition-colors duration-300">Portfolio</button>
+                    <button onclick="showPage('page2')" class="nav-btn text-pink-300 hover:text-pink-100 transition-colors duration-300">About Me</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page 1: Main Portfolio -->
+    <div id="page1" class="page active">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center relative pt-20">
+            <div class="container mx-auto px-6 text-center">
+                <div class="slide-in-left" style="animation-delay: 0.2s;">
+                    <div class="mb-8">
+                        <div id="profileImageContainer" class="inline-block relative">
+                            <img id="profileImage" src="" alt="Profile" class="profile-image mx-auto hidden">
+                            <div id="uploadPrompt" class="upload-area w-40 h-40 mx-auto flex items-center justify-center rounded-full">
+                                <input type="file" id="imageUpload" accept="image/*" class="hidden">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-2">📸</div>
+                                    <div class="text-sm text-pink-300">Add Photo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="orbitron text-6xl md:text-8xl font-black mb-4 gradient-text floating">
+                        Sheena Marie C. Cordova
+                    </h1>
+                </div>
+                <div class="slide-in-right" style="animation-delay: 0.4s;">
+                    <p class="text-2xl md:text-3xl text-pink-200 mb-8">
+                        Programmer & Software Analyst
+                    </p>
+                    <div class="text-lg text-pink-300 mb-12 max-w-2xl mx-auto">
+                        Crafting innovative solutions through code and transforming complex problems into elegant digital experiences
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Tabs -->
+        <section class="py-20 relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="orbitron text-4xl font-bold text-pink-200 mb-4">My Expertise</h2>
+                </div>
+                
+                <!-- Tab Navigation -->
+                <div class="flex justify-center mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="glass-effect rounded-full p-2">
+                        <button onclick="showTab('skills')" class="tab-btn px-8 py-3 rounded-full text-pink-200 transition-all duration-300" data-tab="skills">Skills</button>
+                        <button onclick="showTab('projects')" class="tab-btn px-8 py-3 rounded-full text-pink-200 transition-all duration-300" data-tab="projects">Projects</button>
+                        <button onclick="showTab('experience')" class="tab-btn px-8 py-3 rounded-full text-pink-200 transition-all duration-300" data-tab="experience">Experience</button>
+                        <button onclick="showTab('contact')" class="tab-btn px-8 py-3 rounded-full text-pink-200 transition-all duration-300" data-tab="contact">Contact</button>
+                    </div>
+                </div>
+
+                <!-- Skills Tab -->
+                <div id="skills" class="tab-content active">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="glass-effect rounded-2xl p-8 neon-glow">
+                            <h3 class="orbitron text-2xl font-bold text-pink-200 mb-6">Programming Languages</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-pink-300">Python</span>
+                                        <span class="text-pink-300">95%</span>
+                                    </div>
+                                    <div class="skill-bar bg-gray-700 rounded-full h-3">
+                                        <div class="skill-progress" style="width: 95%; animation-delay: 0.5s;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-pink-300">JavaScript</span>
+                                        <span class="text-pink-300">90%</span>
+                                    </div>
+                                    <div class="skill-bar bg-gray-700 rounded-full h-3">
+                                        <div class="skill-progress" style="width: 90%; animation-delay: 0.7s;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-pink-300">Java</span>
+                                        <span class="text-pink-300">85%</span>
+                                    </div>
+                                    <div class="skill-bar bg-gray-700 rounded-full h-3">
+                                        <div class="skill-progress" style="width: 85%; animation-delay: 0.9s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-effect rounded-2xl p-8 neon-glow">
+                            <h3 class="orbitron text-2xl font-bold text-pink-200 mb-6">Technologies</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-center">
+                                    <div class="text-2xl mb-2">⚛️</div>
+                                    <div class="font-semibold">React</div>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-center">
+                                    <div class="text-2xl mb-2">🐍</div>
+                                    <div class="font-semibold">Django</div>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-center">
+                                    <div class="text-2xl mb-2">🗄️</div>
+                                    <div class="font-semibold">SQL</div>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-center">
+                                    <div class="text-2xl mb-2">☁️</div>
+                                    <div class="font-semibold">AWS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div id="projects" class="tab-content">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="project-card glass-effect rounded-2xl p-6 neon-glow">
+                            <div class="text-4xl mb-4">🚀</div>
+                            <h3 class="orbitron text-xl font-bold text-pink-200 mb-3">AI Analytics Platform</h3>
+                            <p class="text-pink-300 mb-4">Advanced machine learning platform for predictive analytics and data visualization.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">Python</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">TensorFlow</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">React</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card glass-effect rounded-2xl p-6 neon-glow">
+                            <div class="text-4xl mb-4">💼</div>
+                            <h3 class="orbitron text-xl font-bold text-pink-200 mb-3">Enterprise CRM System</h3>
+                            <p class="text-pink-300 mb-4">Full-stack customer relationship management system with real-time analytics.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">Java</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">Spring Boot</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">PostgreSQL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card glass-effect rounded-2xl p-6 neon-glow">
+                            <div class="text-4xl mb-4">📱</div>
+                            <h3 class="orbitron text-xl font-bold text-pink-200 mb-3">Mobile Finance App</h3>
+                            <p class="text-pink-300 mb-4">Cross-platform mobile application for personal finance management and budgeting.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">React Native</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
+                                <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Tab -->
+                <div id="experience" class="tab-content">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="space-y-8">
+                            <div class="glass-effect rounded-2xl p-8 neon-glow">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-3">
+                                        <div class="text-2xl">💻</div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h3 class="orbitron text-xl font-bold text-pink-200 mb-2">Senior Software Analyst</h3>
+                                        <p class="text-pink-300 mb-2">Tech Innovations Inc. • 2022 - Present</p>
+                                        <p class="text-pink-400">Leading cross-functional teams in developing scalable software solutions and conducting comprehensive system analysis for enterprise clients.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-effect rounded-2xl p-8 neon-glow">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-3">
+                                        <div class="text-2xl">⚡</div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h3 class="orbitron text-xl font-bold text-pink-200 mb-2">Full Stack Developer</h3>
+                                        <p class="text-pink-300 mb-2">Digital Solutions Ltd. • 2020 - 2022</p>
+                                        <p class="text-pink-400">Developed and maintained web applications using modern frameworks, implemented CI/CD pipelines, and optimized database performance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-effect rounded-2xl p-8 neon-glow">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-3">
+                                        <div class="text-2xl">🎓</div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h3 class="orbitron text-xl font-bold text-pink-200 mb-2">Software Developer Intern</h3>
+                                        <p class="text-pink-300 mb-2">StartUp Hub • 2019 - 2020</p>
+                                        <p class="text-pink-400">Contributed to agile development teams, learned industry best practices, and developed foundational skills in software engineering.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Tab -->
+                <div id="contact" class="tab-content">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="glass-effect rounded-2xl p-8 neon-glow text-center">
+                            <h3 class="orbitron text-3xl font-bold text-pink-200 mb-8">Let's Connect</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl p-6">
+                                    <div class="text-3xl mb-3">📧</div>
+                                    <h4 class="font-bold mb-2">Email</h4>
+                                    <p class="text-sm">sheena.cordova@email.com</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl p-6">
+                                    <div class="text-3xl mb-3">💼</div>
+                                    <h4 class="font-bold mb-2">LinkedIn</h4>
+                                    <p class="text-sm">linkedin.com/in/sheenacordova</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl p-6">
+                                    <div class="text-3xl mb-3">🐙</div>
+                                    <h4 class="font-bold mb-2">GitHub</h4>
+                                    <p class="text-sm">github.com/sheenacordova</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl p-6">
+                                    <div class="text-3xl mb-3">📱</div>
+                                    <h4 class="font-bold mb-2">Phone</h4>
+                                    <p class="text-sm">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 2: About Me -->
+    <div id="page2" class="page">
+        <section class="min-h-screen pt-32 pb-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in-up">
+                    <div class="mb-8">
+                        <div id="profileImageContainer2" class="inline-block relative">
+                            <img id="profileImage2" src="" alt="Profile" class="profile-image mx-auto hidden">
+                            <div id="uploadPrompt2" class="upload-area w-40 h-40 mx-auto flex items-center justify-center rounded-full">
+                                <input type="file" id="imageUpload2" accept="image/*" class="hidden">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-2">📸</div>
+                                    <div class="text-sm text-pink-300">Add Photo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="orbitron text-5xl font-bold gradient-text mb-4">About Sheena Marie</h1>
+                    <p class="text-xl text-pink-200 max-w-3xl mx-auto">
+                        Passionate about creating innovative solutions that bridge the gap between complex technical challenges and user-friendly experiences.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                    <div class="glass-effect rounded-2xl p-8 neon-glow slide-in-left">
+                        <h2 class="orbitron text-2xl font-bold text-pink-200 mb-6">My Journey</h2>
+                        <div class="space-y-4 text-pink-300">
+                            <p>
+                                With over 5 years of experience in software development and analysis, I've had the privilege of working on diverse projects ranging from enterprise-level applications to innovative startups.
+                            </p>
+                            <p>
+                                My expertise lies in translating business requirements into robust technical solutions, with a particular focus on scalable architecture and user experience optimization.
+                            </p>
+                            <p>
+                                I believe in continuous learning and staying at the forefront of technology trends, which has led me to specialize in AI integration, cloud computing, and modern web frameworks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-8 neon-glow slide-in-right">
+                        <h2 class="orbitron text-2xl font-bold text-pink-200 mb-6">Core Values</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-2 mt-1">
+                                    <div class="text-lg">🎯</div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-pink-200 mb-1">Innovation</h3>
+                                    <p class="text-pink-300 text-sm">Constantly seeking creative solutions to complex problems</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-2 mt-1">
+                                    <div class="text-lg">🤝</div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-pink-200 mb-1">Collaboration</h3>
+                                    <p class="text-pink-300 text-sm">Building strong relationships with teams and stakeholders</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-2 mt-1">
+                                    <div class="text-lg">📈</div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-pink-200 mb-1">Excellence</h3>
+                                    <p class="text-pink-300 text-sm">Delivering high-quality solutions that exceed expectations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-8 neon-glow fade-in-up">
+                    <h2 class="orbitron text-2xl font-bold text-pink-200 mb-6 text-center">Certifications & Achievements</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🏆</span>
+                            </div>
+                            <h3 class="font-bold text-pink-200 mb-2">AWS Certified Solutions Architect</h3>
+                            <p class="text-pink-300 text-sm">Professional level certification in cloud architecture</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🎖️</span>
+                            </div>
+                            <h3 class="font-bold text-pink-200 mb-2">Scrum Master Certified</h3>
+                            <p class="text-pink-300 text-sm">Agile project management and team leadership</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🌟</span>
+                            </div>
+                            <h3 class="font-bold text-pink-200 mb-2">Innovation Award 2023</h3>
+                            <p class="text-pink-300 text-sm">Recognition for outstanding technical innovation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Initialize particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-purple-600');
+            });
+            
+            // Show selected tab content
+            const targetTab = document.getElementById(tabName);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            // Add active class to clicked button
+            const targetButton = document.querySelector(`[data-tab="${tabName}"]`);
+            if (targetButton) {
+                targetButton.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600');
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Image upload functionality with persistence
+        function setupImageUpload(uploadId, imageId, promptId, containerId) {
+            const upload = document.getElementById(uploadId);
+            const image = document.getElementById(imageId);
+            const prompt = document.getElementById(promptId);
+            
+            // Load saved image on page load
+            const savedImage = localStorage.getItem('profileImage');
+            if (savedImage) {
+                image.src = savedImage;
+                image.classList.remove('hidden');
+                prompt.classList.add('hidden');
+                
+                // Apply to both pages
+                document.getElementById('profileImage').src = savedImage;
+                document.getElementById('profileImage').classList.remove('hidden');
+                document.getElementById('uploadPrompt').classList.add('hidden');
+                document.getElementById('profileImage2').src = savedImage;
+                document.getElementById('profileImage2').classList.remove('hidden');
+                document.getElementById('uploadPrompt2').classList.add('hidden');
+            }
+            
+            document.getElementById(containerId).addEventListener('click', () => {
+                upload.click();
+            });
+            
+            upload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const imageData = e.target.result;
+                        
+                        // Save to localStorage for persistence
+                        localStorage.setItem('profileImage', imageData);
+                        
+                        // Update current image
+                        image.src = imageData;
+                        image.classList.remove('hidden');
+                        prompt.classList.add('hidden');
+                        
+                        // Sync images between both pages
+                        document.getElementById('profileImage').src = imageData;
+                        document.getElementById('profileImage').classList.remove('hidden');
+                        document.getElementById('uploadPrompt').classList.add('hidden');
+                        document.getElementById('profileImage2').src = imageData;
+                        document.getElementById('profileImage2').classList.remove('hidden');
+                        document.getElementById('uploadPrompt2').classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            showTab('skills');
+            
+            // Setup image uploads for both pages
+            setupImageUpload('imageUpload', 'profileImage', 'uploadPrompt', 'profileImageContainer');
+            setupImageUpload('imageUpload2', 'profileImage2', 'uploadPrompt2', 'profileImageContainer2');
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.slide-in-left, .slide-in-right, .fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984516fb83bdfecb',t:'MTc1ODc0NjM1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
